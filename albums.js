@@ -43,7 +43,7 @@ const ALBUMS = [
     else D.forEach(d => { const b = el(`<button type="button">${d.name}<br>${d.pages} sheets</button>`); b.onclick = () => open(d); li.querySelector('.open').append(b); });
     sec.querySelector('ul').append(li);
   });
-  main.append(sec); document.querySelector('.side').append(el('<a href="#more">In depth</a>'));
+  main.append(sec);
 
   const box = el(`<dialog class="album"><div class="bar"><div class="t"></div><p class="n" aria-live="polite"></p><button type="button" class="x">Close</button></div>
     <div class="sheet"><img alt=""></div><button type="button" class="go prev" aria-label="Previous sheet">‹</button><button type="button" class="go nxt" aria-label="Next sheet">›</button>

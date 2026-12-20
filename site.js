@@ -1,4 +1,4 @@
-/* parte comune a tutte le pagine: ingresso, menu, video, disegni a tutto schermo */
+/* parte comune a tutte le pagine: ingresso, video, disegni a tutto schermo */
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const body = document.body, hero = $('.hero');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,12 +17,6 @@ let ty = 0; addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, 
 addEventListener('touchmove', e => { if (ty - e.touches[0].clientY > 24) enter(); }, { passive: true });
 addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', ' '].includes(e.key)) enter(); });
 if (location.hash && location.hash !== '#top') { enter(true); addEventListener('load', () => $(location.hash)?.scrollIntoView()); }
-
-/* ---------- menu laterale ---------- */
-const side = $('.side'), links = $$('a', side);
-new IntersectionObserver(([e]) => side.classList.toggle('on', !e.isIntersecting), { rootMargin: '-45% 0px 0px' }).observe(hero);
-const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.hash === '#' + (e.target.dataset.nav || e.target.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), { rootMargin: '-45% 0px -54%' });
-$$('main section').forEach(s => spy.observe(s));
 
 /* ---------- video: partono quando si vedono, un clic li mette in pausa ---------- */
 const play = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (!isIntersecting) v.pause(); else if (!v.dataset.off) v.play().catch(() => {}); }), { threshold: .35 });
